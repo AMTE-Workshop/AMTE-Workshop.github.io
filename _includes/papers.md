@@ -34,6 +34,10 @@ Slides:
 
 **_Abstract_**: {{ paper.abstract }}
 
+{% if paper.preprint %}
+[Preprint]({{ paper.preprint }})
+{% endif %}
+
 {% if paper.slides %}
 [![Slides](/assets/slides.png)]({{ paper.slides }})
 {% endif %}
