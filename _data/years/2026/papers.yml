@@ -1,7 +1,7 @@
 - title: Work Stealing for the 2D-Mesh Topology of Satellite Constellations in Low Earth Orbit
   id: 32
   preprint: https://arxiv.org/abs/2606.13329
-  slides:
+  slides: https://zenodo.org/records/22248943
   authors:
     - Mia Reitz
     - Dorian Chenet
@@ -37,7 +37,7 @@
     is superior at scale.
 - title: Protecting Futures against Silent Data Corruption - Efficient Task Replication for Dynamic Data Dependencies
   id: 43
-  slides:
+  slides: https://zenodo.org/records/22274158
   authors:
     - Rudiger Nather
     - Claudia Fohry
@@ -71,7 +71,7 @@
 - title: "From Fork-Join to Asynchronous Tasks: Parallelizing Tiled Cholesky Decomposition with OpenMP and HPX"
   id: 60
   preprint: https://arxiv.org/abs/2606.11937
-  slides:
+  slides: https://zenodo.org/records/22248510
   authors:
     - Alexander Strack
     - Alexander Van Craen
@@ -108,7 +108,7 @@
 - title: "Generated, Parallel, Scalable? A Study of Agentic AI-Generated Julia Code on Supercomputers"
   id: 71
   preprint: https://arxiv.org/abs/2606.16534
-  slides:
+  slides: https://zenodo.org/records/22248395
   authors:
     - Linus Bantel
     - Anna-Lena Roth
@@ -145,7 +145,7 @@
     implementations for large-scale HPC systems remains an open challenge.
 - title: "(Un)Prompted Futures - Unifying LLM Inference and Agent Orchestration with Tasks and Dynamic Data Dependencies"
   id: 129
-  slides:
+  slides: https://zenodo.org/records/22274341
   authors:
     - Rudiger Nather
   abstract: >-

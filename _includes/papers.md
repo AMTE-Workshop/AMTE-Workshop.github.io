@@ -39,7 +39,7 @@ Slides:
 {% endif %}
 
 {% if paper.slides %}
-[![Slides](/assets/slides.png)]({{ paper.slides }})
+[Slides]({{ paper.slides }})
 {% endif %}
 
 {% endfor %}
