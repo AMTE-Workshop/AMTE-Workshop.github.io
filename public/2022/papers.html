@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Asynchronous Many-Task systems for Exascale (AMTE)</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Asynchronous Many-Task systems for Exascale (AMTE)" />
+<meta property="og:locale" content="en_US" />
+<link rel="canonical" href="https://amte-workshop.github.io/2022/papers.html" />
+<meta property="og:url" content="https://amte-workshop.github.io/2022/papers.html" />
+<meta property="og:site_name" content="Asynchronous Many-Task systems for Exascale (AMTE)" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Asynchronous Many-Task systems for Exascale (AMTE)" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","headline":"Asynchronous Many-Task systems for Exascale (AMTE)","url":"https://amte-workshop.github.io/2022/papers.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/assets/css/style.css?v=d604d7aa7a339dd448887d7b6cefd619f0763158">
+    <!--[if lt IE 9]>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+    <![endif]-->
+    <link rel="shortcut icon" type="image/png" href="/assets/favicon.ico">
+  </head>
+  
+  
+  
+  
+  <body>
+    <div class="wrapper">
+      <header>
+        <h1><a href="https://amte-workshop.github.io/2022/">Asynchronous Many-Task systems for Exascale 2022</a></h1>
+        
+        
+          <img src="/assets/logo_2022.png" alt="Logo" />
+        
+
+        <p>
+            AMTE 2022<br />
+            Tuesday, 23  August 2022<br />
+        </p>
+        <blockquote>
+            <p>
+                
+                
+                Held in conjunction with <a href="https://2022.euro-par.org/">Euro-Par 2022</a><br />
+                
+                Glasgow, Scotland, United Kingdom
+            </p>
+        </blockquote>
+
+        <ul>
+          <li><strong><a href="https://amte-workshop.github.io/2022/">Home</a></strong></li>
+          <li><strong><a href="https://amte-workshop.github.io/2022/committee">Committee</a></strong></li>
+          <li><strong><a href="https://amte-workshop.github.io/2022/call-for-papers">Call for Papers</a></strong></li><li><strong><a href="https://amte-workshop.github.io/2022/papers">Accepted papers</a></strong></li></ul>
+        <ul><li><strong><a href="https://amte-workshop.github.io/2022/keynote">Keynote</a></strong></li><li><strong><a href="https://amte-workshop.github.io/2022/invited-talk">Invited Talk</a></strong></li></ul>
+        <img src="/assets/springer_lncs.png" />
+        <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
+        
+      </header>
+      <section>
+      
+      
+<h1 id="accepted-papers">Accepted papers</h1>
+
+<h2 id="a-portable-and-heterogeneous-lu-factorization-on-iris">A Portable and Heterogeneous LU Factorization on IRIS</h2>
+
+<p><strong><em>Authors</em></strong>: Pedro Valero-Lara, Jungwon Kim, Jeffrey Vetter</p>
+
+<p><strong><em>Abstract</em></strong>: In this work, we evaluate the use of the IRIS programming model to improve performance portability for heterogeneous systems using LU matrix factorization as motivating test case. Using IRIS we are able to separate the definition of the algorithm, using tasks + dependencies, from the tuning. This reduces the efforts for performance portability on heterogeneous systems considerably. One single IRIS codes can use different settings depending on the hardware features. LU factorization is considered one of the most important numerical linear algebra operations used in multiple HPC and scientific applications. We evaluate different configurations on two different heterogeneous systems achieving important speedups w.r.t. the reference code with minimal changes to the source code.</p>
+
+<h2 id="quantifying-overheads-in-charm-and-hpx-using-task-bench">Quantifying Overheads in Charm++ and HPX using Task Bench</h2>
+
+<p><strong><em>Authors</em></strong>: Nanmiao Wu, Ioannis Gonidelis, Simeng Liu, Zane Fink, Nikunj Gupta, Karame Mohammadiporshokooh, Patrick Diehl, Hartmut Kaiser, Laxmikant V. Kale</p>
+
+<p><strong><em>Abstract</em></strong>: Asynchronous Many-Task (AMT) runtime systems take advantage of multi-core architectures with light-weight threads, asynchronous executions, and smart scheduling. In this paper, we present the comparison of the AMT systems Charm++ and HPX with the main stream MPI, OpenMP, and MPI+OpenMP libraries using the Task Bench benchmarks. Charm++ is a parallel programming language based on C++, supporting stackless tasks as well as light-weight threads asynchronously along with an adaptive runtime system. HPX is a C++ library for concurrency and parallelism, exposing C++ standards conforming API. First, we analyze the commonalities, differences, and advantageous scenarios of Charm++ and HPX in detail. Further, to investigate the potential overheads introduced by the tasking systems of Charm++ and HPX, we utilize an existing parameterized benchmark, Task Bench, wherein 15 different programming systems were implemented, and extend Task Bench by adding HPX implementations. We quantify the overheads of Charm++, HPX, and the main stream libraries in different scenarios where a single task and multi-task are assigned to each core, respectively. We also investigate each system’s scalability and the ability to hide the communication latency.</p>
+
+
+
+      </section>
+      <footer>
+      </footer>
+    </div>
+    <script src="/assets/js/scale.fix.js"></script>
+    
+  </body>
+</html>

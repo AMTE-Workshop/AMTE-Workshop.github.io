@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Keynote | Asynchronous Many-Task systems for Exascale (AMTE)</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Keynote" />
+<meta property="og:locale" content="en_US" />
+<link rel="canonical" href="https://amte-workshop.github.io/2026/keynote.html" />
+<meta property="og:url" content="https://amte-workshop.github.io/2026/keynote.html" />
+<meta property="og:site_name" content="Asynchronous Many-Task systems for Exascale (AMTE)" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Keynote" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","headline":"Keynote","url":"https://amte-workshop.github.io/2026/keynote.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/assets/css/style.css?v=d604d7aa7a339dd448887d7b6cefd619f0763158">
+    <!--[if lt IE 9]>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+    <![endif]-->
+    <link rel="shortcut icon" type="image/png" href="/assets/favicon.ico">
+  </head>
+  
+  
+  
+  
+  <body>
+    <div class="wrapper">
+      <header>
+        <h1><a href="https://amte-workshop.github.io/2026/">Asynchronous Many-Task Systems for Exascale 2026</a></h1>
+        
+        
+          <img src="/assets/logo_2026.png" alt="Logo" />
+        
+
+        <p>
+            AMTE 2026<br />
+            August 30 - September 2, 2026<br />
+        </p>
+        <blockquote>
+            <p>
+                
+                
+                Held in conjunction with <a href="https://ppam.edu.pl">PPAM 2026</a><br />
+                
+                Poznań, Poland
+            </p>
+        </blockquote>
+
+        <ul>
+          <li><strong><a href="https://amte-workshop.github.io/2026/">Home</a></strong></li>
+          <li><strong><a href="https://amte-workshop.github.io/2026/committee">Committee</a></strong></li>
+          <li><strong><a href="https://amte-workshop.github.io/2026/call-for-papers">Call for Papers</a></strong></li><li><strong><a href="https://amte-workshop.github.io/2026/papers">Accepted papers</a></strong></li></ul>
+        <ul><li><strong><a href="https://amte-workshop.github.io/2026/keynote">Keynote</a></strong></li><li><strong><a href="https://amte-workshop.github.io/2026/invited-talk">Invited Talk</a></strong></li></ul>
+        <img src="/assets/springer_lncs.png" />
+        <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
+        
+        <p><small>LA-UR-25-23069</small></p>
+        
+      </header>
+      <section>
+      
+      
+<h1 id="keynote-talk">Keynote Talk</h1>
+
+<h2 id="speaker">Speaker</h2>
+
+<p><img src="/assets/vicenc_querol.png" alt="Vicenç Beltran Querol" /></p>
+
+<h3 id="vicenç-beltran-querol-star-team-barcelona-supercomputing-center-spain">Vicenç Beltran Querol, STAR Team, Barcelona Supercomputing Center, Spain</h3>
+
+<p>Vicenç Beltran Querol is a Senior Researcher at the Barcelona Supercomputing Center (BSC) and leader of the System Tools and Advanced Runtimes (STAR) group. His research spans system software, parallel programming models, and performance tools for HPC systems, with a particular focus on task-based programming models. He leads the design and evolution of the OmpSs-2 programming model and its ecosystem, and drives the development of key components, including runtime systems, task-aware libraries, tracing and analysis tools, and low-level tasking and threading libraries. He has led and contributed to major European and industrial projects, and actively serves the community through invited talks, program committee roles, and technical reviewing.</p>
+
+<h3> From Single-Runtime Optimizations to System-Wide Performance: Coordinated Runtimes and Interoperable High-Performance APIs </h3>
+
+<p>Asynchronous many-task (AMT) systems are increasingly used to tackle exascale challenges such as load balancing, data movement, and efficient resource utilization. They do so by relying on advanced runtimes that support features such as locality-aware scheduling, priorities, dependency graphs, and suspension mechanisms (e.g., coroutines). However, as AMT adoption broadens and applications become more complex and component-based, the key bottleneck is no longer “how good is my runtime in isolation?”, but rather how to make AMT coexist and compose with the rest of the parallel software ecosystem: high-performance APIs, fork-join models, MPI-style execution, and increasingly heterogeneous runtime stacks.</p>
+
+<p>This talk argues for a system-level view, building on recent advances in task-aware libraries and the nOS-V tasking and threading substrate. I will describe how to (i) turn established (and emerging) high-performance APIs into first-class participants in task-based execution via explicit interoperability interfaces, and (ii) coordinate multiple parallel execution layers, including AMT runtimes, fork-join runtimes, and multi-process components, in a way that reduces oversubscription and destructive interference. These contributions come together in two pillars: a user-space “hypervisor” that arbitrates resources across co-located runtimes and programming models, and a set of interoperable task-aware libraries (e.g., TAMPI, TACUDA) that preserve composability without locking applications into a single stack.</p>
+
+
+
+      </section>
+      <footer>
+      </footer>
+    </div>
+    <script src="/assets/js/scale.fix.js"></script>
+    
+  </body>
+</html>

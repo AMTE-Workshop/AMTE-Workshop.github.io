@@ -1,0 +1,32 @@
+---
+// The important dates as a task graph: a submission forks into three reviews, which join at the notification.
+import { event } from '../event.config';
+const x = (column: number) => 12 + column * 250;
+const y = 60;
+const reviews = [18, 60, 102];
+const last = event.dates.length - 1;
+---
+<div>
+  <svg class="hidden lg:block w-full h-auto" viewBox="0 -24 1000 144" aria-hidden="true">
+    <g stroke="var(--logo-graph)" stroke-width="2.5" fill="none">
+      {reviews.map((ry) => <path d={`M${x(0)} ${y} L${x(0.5)} ${ry} L${x(1)} ${y}`} />)}
+      <path d={`M${x(1)} ${y} L${x(last)} ${y}`} />
+    </g>
+    {reviews.map((ry) => <circle cx={x(0.5)} cy={ry} r="6" fill="var(--logo-graph)" />)}
+    {event.dates.map((_, i) => <circle cx={x(i)} cy={y} r="11" fill={i === last ? 'var(--orange)' : 'var(--blue)'} />)}
+    <text x={x(0.5)} y={reviews[0] - 17} text-anchor="middle" class="review">at least three reviews</text>
+  </svg>
+  <ol class="grid max-lg:ml-2 lg:grid-cols-4 lg:mt-2">
+    {event.dates.map((d, i) => (
+      <li class="relative border-l-[2.5px] border-[var(--logo-graph)] pl-5 pb-5 last:border-transparent last:pb-0 lg:border-0 lg:pl-0 lg:pb-0 lg:pr-5">
+        <span class:list={['lg:hidden absolute -left-[9px] top-1.5 size-4 rounded-full', i === last ? 'bg-orange' : 'bg-blue']}></span>
+        <time datetime={d.iso} class="ui block text-[1.12rem] font-semibold text-blue">{d.date}</time>
+        <span class="ui block font-semibold leading-snug">{d.label}</span>
+        <span class="ui block mt-0.5 text-[0.88rem] leading-snug text-ink-2 text-balance">{d.note}</span>
+      </li>
+    ))}
+  </ol>
+</div>
+<style>
+  .review { font-family: var(--font-mono); font-size: 13px; fill: var(--ink-2); }
+</style>

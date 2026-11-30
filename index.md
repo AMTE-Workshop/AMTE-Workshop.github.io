@@ -1,5 +1,0 @@
----
-layout: default
----
-
-{% include index26.md %}

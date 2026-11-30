@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { event } from '../event.config';
+const { contact } = event;
+---
+<Base title="Imprint and privacy">
+  <div class="page pt-4">
+    <h1 class="pt-10 pb-6 text-[2rem] leading-tight font-semibold text-blue">Imprint and privacy</h1>
+    <section class="section" aria-labelledby="h-imprint">
+      <h2 id="h-imprint">Imprint</h2>
+      <div class="body prose">
+        <p>Responsible for the content of this website:</p>
+        <address class="not-italic">{contact.name}<br />{contact.address.map((l, i) => <>{i > 0 && <br />}{l}</>)}<br /><a class="link" href={`mailto:${contact.email}`}>{contact.email}</a></address>
+        <p>This is the website of a workshop organized by researchers of several institutions. It links to external websites, whose operators are responsible for their content.</p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="h-privacy">
+      <h2 id="h-privacy">Privacy</h2>
+      <div class="body prose">
+        <p>This website sets no cookies, uses no analytics, and loads no content from other servers. Fonts and images are part of the website itself.</p>
+        <p>If you switch between light and dark mode, your choice is stored in your browser (local storage) and is not transmitted. You can delete it in the settings of your browser.</p>
+        <p>The website is hosted on GitHub Pages. <a class="link" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">According to GitHub</a>, the IP address of every visitor is logged and stored for security purposes. Details are in the <a class="link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+      </div>
+    </section>
+  </div>
+</Base>

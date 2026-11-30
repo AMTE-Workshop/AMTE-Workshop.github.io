@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { event } from '../event.config';
+interface Props { title?: string }
+const { title } = Astro.props;
+const fullTitle = title ? `${title} | ${event.shortName}` : `${event.shortName}: ${event.title}`;
+const image = new URL('/og.png', Astro.site).href;
+const nav = [
+  ['Topics', '/#topics'],
+  ['Call for papers', '/#call'],
+  ['Program', '/#program'],
+  ...(event.speakersOnline ? [['Speakers', '/#speakers']] : []),
+  ...(event.papersOnline ? [['Papers', '/#papers']] : []),
+  ['Committees', '/#committees'],
+  ['Past editions', '/#past'],
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: `${event.shortName}: ${event.title}`,
+  description: event.description,
+  startDate: event.isoDate,
+  endDate: event.isoDate,
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: 'ISC High Performance 2027', address: { '@type': 'PostalAddress', addressLocality: 'Hamburg', addressCountry: 'DE' } },
+  organizer: event.organizers.map((o) => ({ '@type': 'Person', name: o.name, affiliation: o.affiliation, url: o.url })),
+  url: Astro.site?.href,
+  image,
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={event.description} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0c1b2a" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={event.description} />
+  <meta property="og:url" content={Astro.site?.href} />
+  <meta property="og:image" content={image} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script is:inline>
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+  </script>
+</head>
+<body class="min-h-dvh flex flex-col">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:p-3 focus:bg-band">Skip to content</a>
+  <header class="no-print sticky top-0 z-10 bg-paper border-b border-line">
+    <div class="page flex items-center justify-between gap-4 h-16">
+      <a href="/" class="ui flex items-center gap-3 font-semibold text-[1.1rem] text-blue min-h-11 whitespace-nowrap">
+        <span class="w-9"><Logo badgeOnly /></span>{event.shortName}
+      </a>
+      <div class="flex items-center gap-1">
+        <nav aria-label="Main" class="hidden lg:flex items-center gap-1 text-[0.95rem] whitespace-nowrap">
+          {nav.map(([label, href]) => <a class="inline-flex items-center min-h-11 px-2.5 rounded-[10px] text-ink-2 hover:text-ink hover:bg-band" href={href}>{label}</a>)}
+        </nav>
+        <button type="button" class="theme-switch" id="theme-switch" aria-label="Switch between light and dark mode">
+          <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
+          <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5" /></svg>
+        </button>
+        <details class="menu lg:hidden relative">
+          <summary class="ui inline-flex items-center min-h-11 px-3 rounded-[10px] text-ink-2 hover:bg-band">Menu</summary>
+          <nav aria-label="Main" class="absolute right-0 mt-1 w-52 rounded-[10px] border border-line bg-paper py-2">
+            {nav.map(([label, href]) => <a class="flex items-center min-h-11 px-4 hover:bg-band" href={href}>{label}</a>)}
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="flex-1"><slot /></main>
+  <footer class="border-t border-line mt-8">
+    <div class="page ui py-8 flex flex-wrap justify-between gap-x-8 gap-y-2 text-[0.92rem] text-ink-2">
+      <p>Contact: {event.contact.name}, <a class="link" href={`mailto:${event.contact.email}`}>{event.contact.email}</a></p>
+      <p><a class="link" href="https://isc-hpc.com">ISC High Performance 2027</a>, Hamburg, June 7–11, 2027</p>
+      <p><a class="link" href="/imprint/">Imprint and privacy</a></p>
+    </div>
+  </footer>
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+      document.getElementById('theme-switch').addEventListener('click', () => {
+        const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.theme = dark ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      });
+      for (const a of document.querySelectorAll('.menu a')) a.addEventListener('click', () => a.closest('details').removeAttribute('open'));
+      const menu = document.querySelector('.menu');
+      document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
+    })();
+  </script>
+</body>
+</html>

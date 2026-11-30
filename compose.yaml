@@ -1,0 +1,11 @@
+name: amte-website
+services:
+  web:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "127.0.0.1:4321:4321"
+    volumes:
+      - ./src:/site/src:ro
+      - ./public:/site/public:ro

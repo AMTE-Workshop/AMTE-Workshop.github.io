@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Asynchronous Many-Task systems for Exascale (AMTE)</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Asynchronous Many-Task systems for Exascale (AMTE)" />
+<meta property="og:locale" content="en_US" />
+<link rel="canonical" href="https://amte-workshop.github.io/2021/keynote.html" />
+<meta property="og:url" content="https://amte-workshop.github.io/2021/keynote.html" />
+<meta property="og:site_name" content="Asynchronous Many-Task systems for Exascale (AMTE)" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Asynchronous Many-Task systems for Exascale (AMTE)" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","headline":"Asynchronous Many-Task systems for Exascale (AMTE)","url":"https://amte-workshop.github.io/2021/keynote.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/assets/css/style.css?v=d604d7aa7a339dd448887d7b6cefd619f0763158">
+    <!--[if lt IE 9]>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+    <![endif]-->
+    <link rel="shortcut icon" type="image/png" href="/assets/favicon.ico">
+  </head>
+  
+  
+  
+  
+  <body>
+    <div class="wrapper">
+      <header>
+        <h1><a href="https://amte-workshop.github.io/2021/">Asynchronous Many-Task systems for Exascale 2021</a></h1>
+        
+        
+          <img src="/assets/logo_2021.png" alt="Logo" />
+        
+
+        <p>
+            AMTE 2021<br />
+            August 30th, 2021<br />
+        </p>
+        <blockquote>
+            <p>
+                
+                
+                Held in conjunction with <a href="https://2021.euro-par.org/">Euro-Par 2021</a><br />
+                
+                Lisbon, Portugal
+            </p>
+        </blockquote>
+
+        <ul>
+          <li><strong><a href="https://amte-workshop.github.io/2021/">Home</a></strong></li>
+          <li><strong><a href="https://amte-workshop.github.io/2021/committee">Committee</a></strong></li>
+          <li><strong><a href="https://amte-workshop.github.io/2021/call-for-papers">Call for Papers</a></strong></li><li><strong><a href="https://amte-workshop.github.io/2021/papers">Accepted papers</a></strong></li></ul>
+        <ul><li><strong><a href="https://amte-workshop.github.io/2021/panel">Panel</a></strong></li><li><strong><a href="https://amte-workshop.github.io/2021/keynote">Keynote</a></strong></li><li><strong><a href="https://amte-workshop.github.io/2021/invited-talk">Invited Talk</a></strong></li></ul>
+        <img src="/assets/springer_lncs.png" />
+        <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
+        
+      </header>
+      <section>
+      
+      
+<h1 id="keynote-talk">Keynote Talk</h1>
+
+<h2 id="speaker">Speaker</h2>
+
+<p><img src="/assets/thomas.jpg" alt="Thomas Fahringer" /></p>
+
+<h3 id="dr-thomas-fahringer-institute-of-computer-science-university-of-innsbruck-austria">Dr. Thomas Fahringer, Institute of Computer Science, University of Innsbruck, Austria</h3>
+
+<p>Thomas Fahringer is a Professor of Computer Science at the University of Innsbruck. He leads a research group in distributed and parallel processing, which develops the ASKALON system to support researchers worldwide in various fields of science and engineering to develop, analyze, optimize and run parallel and distributed scientific applications. Furthermore, he leads a research team that created the Insieme parallelizing and optimizing compiler for heterogeneous multicore parallel computers. Fahringer was involved in numerous national and international research projects, including 15 EU-funded projects. He coordinated two H2020 projects, including AllScale - an exascale programming, multi-objective optimization, and resilience management environment based on nested recursive parallelism, 2015 - 2018, and the ENTICE project - Decentralized repositories for transparent and efficient virtual machine operations, 2015 - 2018. Fahringer has published 5 books, 40 journal and magazine articles, and more than 200 reviewed conference papers, including 4 best/distinguished IEEE/ACM papers. email: tf@dps.uibk.ac.at</p>
+
+<h3> On using modern C++ and nested recursive task parallelism for HPC applications with AllScale </h3>
+
+<p>Contemporary parallel programming approaches often rely on well-established parallel libraries and language extensions to address specific HW resources, leading to mixed parallel programming paradigms. In contrast to these approaches, AllScale proposes a C++ template-based approach to ease developing scalable and efficient general-purpose parallel applications. Applications utilize a pool of parallel primitives and data structures for building solutions to their domain-specific problems. HPC experts who provision high-level, generic operators and data structures for common use cases design these parallel primitives. The supported set of constructs may range from ordinary parallel loops, over stencil and distributed graph operations, and frequently utilized data structures including (adaptive) multidimensional grids, trees, and irregular meshes, to combinations of data structures and operations like entire linear algebra libraries. This set of parallel primitives is implemented using pure C++ and may be freely extended by third-party developers, similar to conventional libraries in C++ development projects. One of the peculiarities of AllScale is its main source of parallelism based on nested recursive task parallelism. Sophisticated compiler analysis determines the data needed for every task, which is paramount to achieving performance across various parallel architectures. Experimental results for several applications implemented with AllScale will be shown.</p>
+
+
+
+      </section>
+      <footer>
+      </footer>
+    </div>
+    <script src="/assets/js/scale.fix.js"></script>
+    
+  </body>
+</html>
