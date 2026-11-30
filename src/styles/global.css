@@ -93,6 +93,11 @@ h3 { font-weight: 600; font-size: 1.12rem; line-height: 1.35; text-wrap: pretty;
 
 .logo { display: block; width: 100%; height: auto; }
 
+/* ISC logo: below the facts, and from 1024px on to the right of the workshop logo. */
+.isc-logo { display: block; width: 16rem; margin-top: 2.25rem; }
+.isc-logo img { display: block; width: 100%; height: auto; }
+@media (min-width: 1024px) { .isc-logo { position: absolute; top: 5rem; right: 0; margin-top: 0; } }
+
 /* Theme switch: shows the icon of the theme it changes to. */
 .theme-switch { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: var(--ink-2); cursor: pointer; }
 .theme-switch:hover { background: var(--band); color: var(--ink); }

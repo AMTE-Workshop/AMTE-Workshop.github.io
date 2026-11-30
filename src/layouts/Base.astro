@@ -2,8 +2,10 @@
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { event } from '../event.config';
+import { tidy } from '../text';
 interface Props { title?: string }
 const { title } = Astro.props;
+const { isc } = event;
 const fullTitle = title ? `${title} | ${event.shortName}` : `${event.shortName}: ${event.title}`;
 const image = new URL('/og.png', Astro.site).href;
 const nav = [
@@ -23,7 +25,8 @@ const jsonLd = {
   startDate: event.isoDate,
   endDate: event.isoDate,
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  location: { '@type': 'Place', name: 'ISC High Performance 2027', address: { '@type': 'PostalAddress', addressLocality: 'Hamburg', addressCountry: 'DE' } },
+  location: { '@type': 'Place', name: isc.name, address: { '@type': 'PostalAddress', addressLocality: isc.city, addressCountry: 'DE' } },
+  superEvent: { '@type': 'Event', name: isc.name, startDate: isc.start, endDate: isc.end, url: isc.url },
   organizer: event.organizers.map((o) => ({ '@type': 'Person', name: o.name, affiliation: o.affiliation, url: o.url })),
   url: Astro.site?.href,
   image,
@@ -80,7 +83,7 @@ const jsonLd = {
   <footer class="border-t border-line mt-8">
     <div class="page ui py-8 flex flex-wrap justify-between gap-x-8 gap-y-2 text-[0.92rem] text-ink-2">
       <p>Contact: {event.contact.name}, <a class="link" href={`mailto:${event.contact.email}`}>{event.contact.email}</a></p>
-      <p><a class="link" href="https://isc-hpc.com">ISC High Performance 2027</a>, Hamburg, June 7–11, 2027</p>
+      <p><a class="link" href={isc.url}>{isc.name}</a>, {isc.city}, {tidy(isc.dates)}</p>
       <p><a class="link" href="/imprint/">Imprint and privacy</a></p>
     </div>
   </footer>

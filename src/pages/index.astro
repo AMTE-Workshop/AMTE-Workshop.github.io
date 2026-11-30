@@ -5,14 +5,16 @@ import Countdown from '../components/Countdown.astro';
 import DateGraph from '../components/DateGraph.astro';
 import { event } from '../event.config';
 import { tidy } from '../text';
-const { cfp } = event;
+import { Image } from 'astro:assets';
+import iscLogo from '../assets/ISC27_Logo_Motto_Datum_RGB_Outline.png';
+const { cfp, isc } = event;
 ---
 <Base>
   <div class="page">
-    <section class="pt-12 md:pt-20 pb-10">
+    <section class="relative pt-12 md:pt-20 pb-10">
       <h1 class="text-[clamp(1.35rem,2.9vw,2.05rem)] leading-[1.28] font-normal">
         <span class="sr-only">{event.shortName}: </span>
-        <span class="block max-w-[820px] mb-7 md:mb-9"><Logo /></span>
+        <span class="block max-w-[820px] lg:max-w-[min(820px,calc(100%-19rem))] mb-7 md:mb-9"><Logo /></span>
         <span class="block max-w-[26em]">{event.title}</span>
       </h1>
       <p class="ui mt-4 text-[clamp(1.1rem,1.7vw,1.25rem)] leading-snug font-semibold text-blue text-balance">{event.leadQuestion}</p>
@@ -25,6 +27,10 @@ const { cfp } = event;
           </div>
         ))}
       </dl>
+      {/* ISC asks for a clear space of the height of "ISC" (a tenth of the width) around its logo and a width of at least 55 mm. */}
+      <a class="isc-logo" href={isc.url}>
+        <Image src={iscLogo} width={272} densities={[1, 2, 3]} format="png" loading="eager" alt={`${isc.name}, ${isc.dates}, ${isc.city}, ${isc.country}`} />
+      </a>
       <div class="no-print mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
         <a class="btn" href="#call">Read the call for papers</a>
         {event.programOnline && <a class="btn btn-line" href="#program">See the program</a>}
@@ -167,9 +173,10 @@ const { cfp } = event;
         <p class="prose">{tidy(event.historyIntro)}</p>
         <ul class="mt-6 border-t border-line">
           {event.history.map((h) => (
-            <li class="grid grid-cols-[7.5rem_1fr] sm:grid-cols-[8.5rem_1fr] gap-x-4 items-baseline border-b border-line py-2.5">
+            <li class="grid grid-cols-[7.5rem_1fr] sm:grid-cols-[8.5rem_13rem_1fr] gap-x-4 items-baseline border-b border-line py-2.5">
               <a class="link ui font-semibold justify-self-start" href={`${event.archiveBase}/${h.year}/`}>AMTE {h.year}</a>
               <span>{h.venue}</span>
+              <span class="max-sm:col-start-2 whitespace-nowrap">{h.doi ? <a class="link" href={`https://doi.org/${h.doi}`}>{h.proceedings}</a> : h.proceedings}</span>
             </li>
           ))}
         </ul>

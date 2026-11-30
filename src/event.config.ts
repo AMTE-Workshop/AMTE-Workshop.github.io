@@ -44,6 +44,17 @@ export const event = {
   },
   leadQuestion: 'When do higher-level approaches pay off compared with MPI+X?',
 
+  /** The host conference. Its logo with these dates is the official file in src/assets/ and stays unchanged. */
+  isc: {
+    name: 'ISC High Performance 2027',
+    url: 'https://isc-hpc.com',
+    dates: 'June 7–11, 2027',
+    start: '2027-06-07',
+    end: '2027-06-11',
+    city: 'Hamburg',
+    country: 'Germany',
+  },
+
   facts: [
     { label: 'Date', value: 'Friday, June 11, 2027', sub: 'Half-day workshop, sixth edition' },
     { label: 'Place', value: 'Hamburg, Germany', sub: 'ISC High Performance 2027', url: 'https://isc-hpc.com' },
@@ -179,12 +190,13 @@ export const event = {
 
   historyIntro:
     'AMTE++ 2027 is the sixth edition of the workshop on Asynchronous Many-Task Systems for Exascale (AMTE) and the first one at ISC High Performance. The “++” marks the next step. AMT stays at the core, and the scope now includes other higher-level approaches and programming with AI assistants and coding agents.',
+  /** The proceedings link to the DOI of the Springer LNCS volume that contains the workshop papers. */
   history: [
-    { year: 2026, venue: 'PPAM, Poznań' },
-    { year: 2024, venue: 'Euro-Par, Madrid' },
-    { year: 2023, venue: 'Euro-Par, Limassol' },
-    { year: 2022, venue: 'Euro-Par, Glasgow' },
-    { year: 2021, venue: 'Euro-Par, virtual' },
-  ],
+    { year: 2026, venue: 'PPAM, Poznań', proceedings: 'LNCS, to appear' },
+    { year: 2024, venue: 'Euro-Par, Madrid', proceedings: 'LNCS 15385', doi: '10.1007/978-3-031-90200-0' },
+    { year: 2023, venue: 'Euro-Par, Limassol', proceedings: 'LNCS 14352', doi: '10.1007/978-3-031-48803-0' },
+    { year: 2022, venue: 'Euro-Par, Glasgow', proceedings: 'LNCS 13835', doi: '10.1007/978-3-031-31209-0' },
+    { year: 2021, venue: 'Euro-Par, virtual', proceedings: 'LNCS 13098', doi: '10.1007/978-3-031-06156-1' },
+  ] as { year: number; venue: string; proceedings: string; doi?: string }[],
   archiveBase: 'https://amte-workshop.github.io',
 };
