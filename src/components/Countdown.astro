@@ -1,0 +1,15 @@
+---
+// Written like the comment lines of the logo. Stays empty without JavaScript.
+import { event } from '../event.config';
+---
+<p id="countdown" class="font-mono text-[0.84rem] sm:text-[0.95rem] text-ink-2 min-h-[1.6em]" data-deadline={event.dates[0].iso} data-workshop={event.isoDate}></p>
+<script>
+  import { countdown } from '../countdown';
+  const el = document.getElementById('countdown')!;
+  const show = () => {
+    const text = countdown(new Date(), el.dataset.deadline!, el.dataset.workshop!);
+    el.textContent = text ? `// ${text}` : '';
+  };
+  show();
+  setInterval(show, 60_000);
+</script>

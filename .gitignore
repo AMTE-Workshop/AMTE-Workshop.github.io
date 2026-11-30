@@ -1,3 +1,5 @@
-/_site/
-/_disabled/20*
-/.idea/
+node_modules/
+dist/
+.astro/
+.DS_Store
+.idea/

@@ -1,0 +1,179 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Countdown from '../components/Countdown.astro';
+import DateGraph from '../components/DateGraph.astro';
+import { event } from '../event.config';
+import { tidy } from '../text';
+const { cfp } = event;
+---
+<Base>
+  <div class="page">
+    <section class="pt-12 md:pt-20 pb-10">
+      <h1 class="text-[clamp(1.35rem,2.9vw,2.05rem)] leading-[1.28] font-normal">
+        <span class="sr-only">{event.shortName}: </span>
+        <span class="block max-w-[820px] mb-7 md:mb-9"><Logo /></span>
+        <span class="block max-w-[26em]">{event.title}</span>
+      </h1>
+      <p class="ui mt-4 text-[clamp(1.1rem,1.7vw,1.25rem)] leading-snug font-semibold text-blue text-balance">{event.leadQuestion}</p>
+      <dl class="ui mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
+        {event.facts.map((f) => (
+          <div>
+            <dt class="text-[0.9rem] text-ink-2">{f.label}</dt>
+            <dd class="mt-0.5 leading-snug font-semibold">{tidy(f.value)}</dd>
+            <dd class="leading-snug">{f.url ? <a class="link" href={f.url}>{tidy(f.sub)}</a> : f.sub}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="no-print mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a class="btn" href="#call">Read the call for papers</a>
+        {event.programOnline && <a class="btn btn-line" href="#program">See the program</a>}
+        <Countdown />
+      </div>
+    </section>
+
+    <section id="dates" class="pb-12 md:pb-16" aria-labelledby="h-dates">
+      <h2 id="h-dates" class="mb-5">Important dates</h2>
+      <DateGraph />
+    </section>
+
+    <section id="about" class="section" aria-labelledby="h-about">
+      <h2 id="h-about">About</h2>
+      <div class="body prose">
+        {event.about.map((p) => <p>{tidy(p)}</p>)}
+        <ul class="plus-list ui font-semibold leading-snug">{event.questions.map((q) => <li>{q}</li>)}</ul>
+        <p>{event.aboutClosing}</p>
+      </div>
+    </section>
+
+    <section id="topics" class="section" aria-labelledby="h-topics">
+      <h2 id="h-topics">Topics</h2>
+      <div class="body">
+        <p class="prose">Topics of interest include but are not limited to the following.</p>
+        <div class="mt-6 grid md:grid-cols-2 gap-x-10 gap-y-9">
+          {event.topics.map((t) => (
+            <div>
+              <h3>{t.title}</h3>
+              <ul class="plus-list mt-2.5 leading-[1.5]">{t.items.map((i) => <li>{tidy(i)}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="call" class="section" aria-labelledby="h-call">
+      <h2 id="h-call">Call for papers</h2>
+      <div class="body">
+        <p class="prose">{cfp.intro}</p>
+        <div class="mt-6 grid sm:grid-cols-2 gap-5">
+          {cfp.papers.map((p) => (
+            <div class="rounded-[14px] bg-band p-6">
+              <h3>{p.title}</h3>
+              <p class="ui mt-1 text-[1.9rem] leading-tight font-semibold text-blue">{p.length}</p>
+              <p class="ui mt-1 text-[0.95rem] text-ink-2">{p.extra}</p>
+              <p class="mt-3 leading-[1.5]">{p.text}</p>
+            </div>
+          ))}
+        </div>
+        <ul class="plus-list prose mt-7">{cfp.rules.map((r) => <li>{tidy(r)}</li>)}</ul>
+        <p class="ui mt-6 flex flex-wrap gap-x-6 gap-y-1">{cfp.links.map((l) => <a class="link" href={l.url}>{l.label}</a>)}</p>
+        <div class="prose mt-6">
+          <p>Papers are submitted through <a class="link" href={cfp.submissionUrl}>Linklings</a>, the ISC submission system.{!cfp.submissionOpen && ` ${tidy(cfp.submissionPending)}`}</p>
+          {cfp.submissionOpen && <p><a class="btn" href={cfp.submissionUrl}>Submit a paper in Linklings</a></p>}
+        </div>
+      </div>
+    </section>
+
+    <section id="program" class="section" aria-labelledby="h-program">
+      <h2 id="h-program">Program</h2>
+      <div class="body">
+        <p class="prose">{tidy(event.programNote)}</p>
+        {event.programOnline && <ol class="mt-6 border-t border-line">
+          {event.program.map((s) => (
+            <li class:list={['grid grid-cols-[4rem_1fr] sm:grid-cols-[8.5rem_1fr] gap-x-4 border-b border-line px-3', s.kind === 'frame' ? 'bg-band py-2' : 'py-3.5']}>
+              <p class="font-mono text-[0.92rem] leading-[1.7] text-ink-2"><span class="text-ink">{s.time}</span><span class="hidden sm:inline">–{s.end}</span></p>
+              <div>
+                {s.kind === 'frame'
+                  ? <p class="ui text-ink-2">{s.title}</p>
+                  : <h3 class:list={[s.kind === 'highlight' && 'text-blue']}>{s.title}</h3>}
+                {s.detail && <p class="leading-snug text-ink-2">{s.detail}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>}
+      </div>
+    </section>
+
+    {event.speakersOnline && <section id="speakers" class="section" aria-labelledby="h-speakers">
+      <h2 id="h-speakers">Speakers</h2>
+      <div class="body grid gap-10">
+        {event.speakers.map((s) => (
+          <article class="grid sm:grid-cols-[8.5rem_1fr] gap-x-6 gap-y-4">
+            {s.photo && <img class="size-[8.5rem] rounded-[14px] object-cover" src={s.photo} alt={`Portrait of ${s.name}`} width="136" height="136" loading="lazy" />}
+            <div class:list={[!s.photo && 'sm:col-span-2']}>
+              <p class="ui text-[0.95rem] text-ink-2">{s.role}</p>
+              <h3>{s.title}</h3>
+              <p class="mt-1"><span class="ui font-semibold">{s.url ? <a class="link" href={s.url}>{s.name}</a> : s.name}</span><br /><span class="text-ink-2">{s.affiliation}</span></p>
+              <p class="prose mt-3">{tidy(s.abstract)}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>}
+
+    {event.papersOnline && <section id="papers" class="section" aria-labelledby="h-papers">
+      <h2 id="h-papers">Accepted papers</h2>
+      <div class="body">
+        <p class="prose">{tidy(event.papersNote)}</p>
+        <ol class="mt-6 border-t border-line">
+          {event.papers.map((p) => (
+            <li class="border-b border-line py-3.5">
+              <h3>{p.title}</h3>
+              <p class="leading-snug">{p.authors}</p>
+              <p class="ui mt-1 flex flex-wrap gap-x-4 text-[0.95rem] text-ink-2">
+                <span>{p.kind}</span>
+                {p.doi && <a class="link" href={`https://doi.org/${p.doi}`}>DOI</a>}
+                {p.slides && <a class="link" href={p.slides}>Slides</a>}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>}
+
+    <section id="committees" class="section" aria-labelledby="h-committees">
+      <h2 id="h-committees">Committees</h2>
+      <div class="body">
+        <h3>Organizers</h3>
+        <ul class="mt-3 grid sm:grid-cols-2 gap-x-10 gap-y-4">
+          {event.organizers.map((o) => (
+            <li><a class="link ui font-semibold" href={o.url}>{o.name}</a><br /><span class="text-ink-2">{o.affiliation}</span></li>
+          ))}
+        </ul>
+        <h3 class="mt-9">Program committee</h3>
+        {event.programCommittee.length > 0 ? (
+          <ul class="mt-3 grid sm:grid-cols-2 gap-x-10 gap-y-3">
+            {event.programCommittee.map((m) => (
+              <li><span class="ui font-semibold">{m.name}</span><br /><span class="text-ink-2">{m.affiliation}</span></li>
+            ))}
+          </ul>
+        ) : <p class="mt-2">To be announced.</p>}
+      </div>
+    </section>
+
+    <section id="past" class="section" aria-labelledby="h-past">
+      <h2 id="h-past">Past editions</h2>
+      <div class="body">
+        <p class="prose">{tidy(event.historyIntro)}</p>
+        <ul class="mt-6 border-t border-line">
+          {event.history.map((h) => (
+            <li class="grid grid-cols-[7.5rem_1fr] sm:grid-cols-[8.5rem_1fr] gap-x-4 items-baseline border-b border-line py-2.5">
+              <a class="link ui font-semibold justify-self-start" href={`${event.archiveBase}/${h.year}/`}>AMTE {h.year}</a>
+              <span>{h.venue}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+</Base>

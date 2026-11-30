@@ -1,0 +1,23 @@
+---
+// The proposal logo (a copy of ../../../logo/amte_logo_title.svg), with its colors replaced by theme variables.
+import raw from '../assets/logo.svg?raw';
+interface Props { badgeOnly?: boolean; class?: string }
+const { badgeOnly = false, class: className } = Astro.props;
+
+const themed = raw
+  .replace('rx="44" fill="#005293"', 'rx="44" fill="var(--logo-badge)"')
+  .replaceAll('#005293', 'var(--logo-ink)')
+  .replaceAll('#F08A24', 'var(--orange)')
+  .replaceAll('#2F79BD', 'var(--logo-graph)')
+  .replaceAll('#B4BCC6', 'var(--logo-gutter)')
+  .replaceAll('#9AA5B1', 'var(--logo-semi)')
+  .replaceAll('#7A8591', 'var(--logo-comment)');
+const inner = themed.slice(themed.indexOf('>') + 1, themed.lastIndexOf('</svg>'));
+const id = badgeOnly ? 'badge-small' : 'badge-large';
+const viewBox = badgeOnly ? '40 40 220 220' : `40 36 ${Number(raw.match(/ width="(\d+)"/)![1]) - 10} 228`;
+const label = badgeOnly
+  ? 'AMTE++'
+  : 'AMTE++; // Asynchronous Many-Task Systems for Exascale // ISC High Performance 2027';
+const html = inner.replaceAll('id="badge"', `id="${id}"`).replaceAll('url(#badge)', `url(#${id})`);
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} role="img" aria-label={label} class:list={['logo', className]} set:html={html} />

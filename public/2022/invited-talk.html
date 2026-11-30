@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Asynchronous Many-Task systems for Exascale (AMTE)</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Asynchronous Many-Task systems for Exascale (AMTE)" />
+<meta property="og:locale" content="en_US" />
+<link rel="canonical" href="https://amte-workshop.github.io/2022/invited-talk.html" />
+<meta property="og:url" content="https://amte-workshop.github.io/2022/invited-talk.html" />
+<meta property="og:site_name" content="Asynchronous Many-Task systems for Exascale (AMTE)" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Asynchronous Many-Task systems for Exascale (AMTE)" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","headline":"Asynchronous Many-Task systems for Exascale (AMTE)","url":"https://amte-workshop.github.io/2022/invited-talk.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/assets/css/style.css?v=d604d7aa7a339dd448887d7b6cefd619f0763158">
+    <!--[if lt IE 9]>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+    <![endif]-->
+    <link rel="shortcut icon" type="image/png" href="/assets/favicon.ico">
+  </head>
+  
+  
+  
+  
+  <body>
+    <div class="wrapper">
+      <header>
+        <h1><a href="https://amte-workshop.github.io/2022/">Asynchronous Many-Task systems for Exascale 2022</a></h1>
+        
+        
+          <img src="/assets/logo_2022.png" alt="Logo" />
+        
+
+        <p>
+            AMTE 2022<br />
+            Tuesday, 23  August 2022<br />
+        </p>
+        <blockquote>
+            <p>
+                
+                
+                Held in conjunction with <a href="https://2022.euro-par.org/">Euro-Par 2022</a><br />
+                
+                Glasgow, Scotland, United Kingdom
+            </p>
+        </blockquote>
+
+        <ul>
+          <li><strong><a href="https://amte-workshop.github.io/2022/">Home</a></strong></li>
+          <li><strong><a href="https://amte-workshop.github.io/2022/committee">Committee</a></strong></li>
+          <li><strong><a href="https://amte-workshop.github.io/2022/call-for-papers">Call for Papers</a></strong></li><li><strong><a href="https://amte-workshop.github.io/2022/papers">Accepted papers</a></strong></li></ul>
+        <ul><li><strong><a href="https://amte-workshop.github.io/2022/keynote">Keynote</a></strong></li><li><strong><a href="https://amte-workshop.github.io/2022/invited-talk">Invited Talk</a></strong></li></ul>
+        <img src="/assets/springer_lncs.png" />
+        <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
+        
+      </header>
+      <section>
+      
+      
+<h1 id="invited-talk">Invited talk</h1>
+
+<h2 id="speaker">Speaker</h2>
+
+<p><img src="/assets/eronaghan.jpg" alt="Elliot Ronaghan" /></p>
+
+<h3 id="elliot-ronaghan-hpe-usa">Elliot Ronaghan, HPE, USA</h3>
+
+<p>Elliot Ronaghan is the lead performance engineer for the Chapel parallel programming language at Hewlett Packard Enterprise. He received his Masters’s degree in Computer Science and Engineering from the University of Washington. His current work focuses on improving the performance of user applications through optimizations to Chapel’s tasking and communication runtime libraries as well as direct optimizations to user code.</p>
+
+<h3 id="asynchronous-task-based-aggregated-communication-in-chapel">Asynchronous Task-Based Aggregated Communication in Chapel</h3>
+
+<p>Chapel is a parallel programming language that supports general-purpose
+asynchronous task-parallelism, either locally on a single node or
+distributed across multiple nodes of a cluster or supercomputer. In this
+talk, I’ll introduce Chapel’s features for creating tasks and provide an
+overview of how those features map down to Chapel’s runtime tasking layer.
+I’ll also demonstrate a key case where we’ve leveraged asynchronous
+tasking to implement aggregated communications in an efficient, but
+high-level user-level library.</p>
+
+<p>Chapel’s parallel and distributed features make it easy to write compact
+and straightforward aggregators and the tasking-based runtime provides
+trivial overlap of communication and computation, which enables high
+performance. We have seen performance compete with and even exceed highly
+tuned aggregation libraries written in SHMEM. This talk will show direct
+comparisons to the Bale Exstack and Conveyors aggregation libraries up to
+512 nodes (~18K cores) on a Cray XC and performance results for a flagship
+user application on up to 576 nodes (~74K cores) of an HPE Apollo system.</p>
+
+
+
+      </section>
+      <footer>
+      </footer>
+    </div>
+    <script src="/assets/js/scale.fix.js"></script>
+    
+  </body>
+</html>

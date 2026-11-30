@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "@fontsource/charis-sil/400.css";
+@import "@fontsource/charis-sil/700.css";
+@import "@fontsource/fira-sans/400.css";
+@import "@fontsource/fira-sans/600.css";
+@import "@fontsource/source-code-pro/400.css";
+
+/* Charis SIL sets "+" with wide side bearings. Take it from Fira Sans, so that AMTE++, C++, and MPI+X read as one word. */
+@font-face {
+  font-family: "Plus";
+  src: url("../../node_modules/@fontsource/fira-sans/files/fira-sans-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+2B;
+}
+
+/* Colors of the proposal (amteblue, amtegray, amtelight) and the logo, each as light and dark value. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #0c1b2a);
+  --band: light-dark(#eaf1f9, #132a41);
+  --ink: light-dark(#1a2733, #e4ecf4);
+  --ink-2: light-dark(#5f6368, #a3b4c5);
+  --line: light-dark(#c4d4e4, #2b4661);
+  --blue: light-dark(#005293, #82bff3);
+  --button: light-dark(#005293, #0f64ab);
+  --button-hover: light-dark(#003f72, #1674c2);
+  --orange: light-dark(#f08a24, #f59a3d);
+  --logo-ink: light-dark(#005293, #82bff3);
+  --logo-badge: light-dark(#005293, #0f64ab);
+  --logo-graph: light-dark(#2f79bd, #4b97da);
+  --logo-gutter: light-dark(#b4bcc6, #5b748d);
+  --logo-semi: light-dark(#9aa5b1, #8799ab);
+  --logo-comment: light-dark(#6b7683, #a3b4c5);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-band: var(--band);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-blue: var(--blue);
+  --color-orange: var(--orange);
+  --font-sans: "Fira Sans", system-ui, sans-serif;
+  --font-serif: "Plus", "Charis SIL", Charter, Georgia, serif;
+  --font-mono: "Source Code Pro", ui-monospace, Menlo, monospace;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.6;
+  scroll-padding-top: 5rem;
+  -webkit-font-smoothing: antialiased;
+}
+p, li, dd { text-wrap: pretty; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+h1, h2, h3, nav, .ui { font-family: var(--font-sans); }
+h2 { color: var(--blue); font-weight: 600; font-size: 1.6rem; line-height: 1.2; text-wrap: balance; }
+h3 { font-weight: 600; font-size: 1.12rem; line-height: 1.35; text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+
+.page { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 1.25rem; }
+
+/* A section is a heading, the editor gutter of the logo, and the content. */
+.section { display: grid; gap: 1rem; padding-block: 2.25rem; }
+.section > .body { min-width: 0; }
+@media (min-width: 860px) {
+  .section { grid-template-columns: 13rem minmax(0, 1fr); gap: 0; padding-block: 0; }
+  .section > h2 { padding: 2.5rem 1.5rem 2.5rem 0; position: sticky; top: 3.5rem; align-self: start; }
+  .section > .body { border-left: 1.5px solid var(--line); padding: 2.65rem 0 2.5rem 2.25rem; }
+}
+.prose { max-width: 68ch; }
+.prose > * + * { margin-top: 0.9rem; }
+
+.link { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.link:hover { text-decoration-color: currentColor; }
+
+.btn { font-family: var(--font-sans); display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.25rem; border-radius: 10px; border: 1.5px solid var(--button); background: var(--button); color: #fff; font-weight: 600; transition: background-color 0.12s; }
+.btn:hover { background: var(--button-hover); border-color: var(--button-hover); }
+.btn-line { background: transparent; color: var(--blue); border-color: var(--line); }
+.btn-line:hover { background: var(--band); border-color: var(--blue); }
+
+/* Bullets are the plus signs of the logo. */
+.plus-list > li { position: relative; padding-left: 1.5rem; }
+.plus-list > li::before, .plus-list > li::after { content: ""; position: absolute; background: var(--orange); border-radius: 1px; }
+.plus-list > li::before { left: 0; top: calc(0.8em - 1.5px); width: 11px; height: 3px; }
+.plus-list > li::after { left: 4px; top: calc(0.8em - 5.5px); width: 3px; height: 11px; }
+.plus-list > li + li { margin-top: 0.4rem; }
+
+.logo { display: block; width: 100%; height: auto; }
+
+/* Theme switch: shows the icon of the theme it changes to. */
+.theme-switch { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: var(--ink-2); cursor: pointer; }
+.theme-switch:hover { background: var(--band); color: var(--ink); }
+.theme-switch .sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-switch .sun { display: block; }
+  :root:not([data-theme="light"]) .theme-switch .moon { display: none; }
+}
+:root[data-theme="dark"] .theme-switch .sun { display: block; }
+:root[data-theme="dark"] .theme-switch .moon { display: none; }
+
+.menu > summary { list-style: none; cursor: pointer; }
+.menu > summary::-webkit-details-marker { display: none; }
+
+@media print {
+  .no-print { display: none !important; }
+  :root { color-scheme: light; }
+  .section { break-inside: avoid; }
+}
