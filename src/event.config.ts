@@ -192,6 +192,7 @@ export const event = {
     { name: 'Hartmut Kaiser', affiliation: 'Louisiana State University, USA' },
     { name: 'Sumathi Lakshmiranganatha', affiliation: 'Los Alamos National Laboratory, USA' },
     { name: 'Dirk Pleiter', affiliation: 'University of Groningen, Netherlands' },
+    { name: 'Markus Rampp', affiliation: 'Max Planck Computing & Data Facility, Germany' },
     { name: 'Mia Reitz', affiliation: 'University of Kassel, Germany' },
     { name: 'Anna-Lena Roth', affiliation: 'Fulda University of Applied Sciences, Germany' },
     { name: 'Joseph Schuchart', affiliation: 'Stony Brook University, USA' },
