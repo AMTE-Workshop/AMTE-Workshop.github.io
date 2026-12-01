@@ -196,6 +196,7 @@ export const event = {
     { name: 'Mia Reitz', affiliation: 'University of Kassel, Germany' },
     { name: 'Anna-Lena Roth', affiliation: 'Fulda University of Applied Sciences, Germany' },
     { name: 'Joseph Schuchart', affiliation: 'Stony Brook University, USA' },
+    { name: 'Alexander Strack', affiliation: 'University of Stuttgart, Germany' },
     { name: 'Chris Taylor', affiliation: 'USA' },
   ] as Person[],
 
