@@ -186,7 +186,17 @@ export const event = {
   ] as Person[],
 
   /** Add members only after they have confirmed. */
-  programCommittee: [] as Person[],
+  programCommittee: [
+    { name: 'Qinglei Cao', affiliation: 'Saint Louis University, USA' },
+    { name: 'Patrick Finnerty', affiliation: 'Kobe University, Japan' },
+    { name: 'Hartmut Kaiser', affiliation: 'Louisiana State University, USA' },
+    { name: 'Sumathi Lakshmiranganatha', affiliation: 'Los Alamos National Laboratory, USA' },
+    { name: 'Dirk Pleiter', affiliation: 'University of Groningen, Netherlands' },
+    { name: 'Mia Reitz', affiliation: 'University of Kassel, Germany' },
+    { name: 'Anna-Lena Roth', affiliation: 'Fulda University of Applied Sciences, Germany' },
+    { name: 'Joseph Schuchart', affiliation: 'Stony Brook University, USA' },
+    { name: 'Chris Taylor', affiliation: 'USA' },
+  ] as Person[],
 
   historyIntro:
     'AMTE++ 2027 is the sixth edition of the workshop on Asynchronous Many-Task Systems for Exascale (AMTE) and the first one at ISC High Performance. The “++” marks the next step. AMT stays at the core, and the scope now includes other higher-level approaches and programming with AI assistants and coding agents.',
