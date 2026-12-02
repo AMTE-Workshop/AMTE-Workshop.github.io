@@ -199,6 +199,7 @@ export const event = {
     { name: 'Joseph Schuchart', affiliation: 'Stony Brook University, USA' },
     { name: 'Alexander Strack', affiliation: 'University of Stuttgart, Germany' },
     { name: 'Chris Taylor', affiliation: 'USA' },
+    { name: 'Peter Thoman', affiliation: 'University of Innsbruck, Austria' },
   ] as Person[],
 
   historyIntro:
