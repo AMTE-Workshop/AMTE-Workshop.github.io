@@ -187,6 +187,7 @@ export const event = {
 
   /** Add members only after they have confirmed. */
   programCommittee: [
+    { name: 'Vicenç Beltran Querol', affiliation: 'Barcelona Supercomputing Center, Spain' },
     { name: 'Qinglei Cao', affiliation: 'Saint Louis University, USA' },
     { name: 'Patrick Finnerty', affiliation: 'Kobe University, Japan' },
     { name: 'Hartmut Kaiser', affiliation: 'Louisiana State University, USA' },
