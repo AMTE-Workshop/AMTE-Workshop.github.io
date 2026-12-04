@@ -196,6 +196,7 @@ export const event = {
     { name: 'Markus Rampp', affiliation: 'Max Planck Computing & Data Facility, Germany' },
     { name: 'Mia Reitz', affiliation: 'University of Kassel, Germany' },
     { name: 'Anna-Lena Roth', affiliation: 'Fulda University of Applied Sciences, Germany' },
+    { name: 'Julian Samaroo', affiliation: 'Massachusetts Institute of Technology, USA' },
     { name: 'Joseph Schuchart', affiliation: 'Stony Brook University, USA' },
     { name: 'Alexander Strack', affiliation: 'University of Stuttgart, Germany' },
     { name: 'Chris Taylor', affiliation: 'USA' },
