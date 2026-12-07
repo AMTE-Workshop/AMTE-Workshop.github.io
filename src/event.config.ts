@@ -156,9 +156,9 @@ export const event = {
       { label: 'Elsevier AI policy', url: 'https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals' },
       { label: 'Elsevier publishing ethics', url: 'https://www.elsevier.com/about/policies-and-standards/publishing-ethics' },
     ] as Link[],
-    submissionUrl: 'https://ssl.linklings.net/conferences/isc_hpc/',
+    submissionUrl: 'https://ssl.linklings.net/conferences/isc_hpc/?page=Submit&id=AMTEAsynchronousManyTaskSystemsandProductiveParallelProgrammingintheEraofAICodingAgentsSubmission&site=ischpc2027',
     /** Set to true once ISC has opened the AMTE++ form in Linklings. The page then shows a submit button. */
-    submissionOpen: false,
+    submissionOpen: true,
     submissionPending: 'The AMTE++ 2027 form will be available there as soon as ISC has opened it.',
   },
 
