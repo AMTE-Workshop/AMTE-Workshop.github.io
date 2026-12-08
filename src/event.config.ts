@@ -17,7 +17,8 @@ export interface Speaker {
   affiliation: string;
   url?: string;
   title: string;
-  abstract: string;
+  /** Leave out until the speaker has sent it. */
+  abstract?: string;
   /** Square image in public/speakers/, e.g. '/speakers/name.jpg'. */
   photo?: string;
 }
@@ -170,8 +171,16 @@ export const event = {
   ] as Slot[],
 
   /** Set to true to show the keynote and the invited talk. Add only confirmed speakers. */
-  speakersOnline: false,
-  speakers: [] as Speaker[],
+  speakersOnline: true,
+  speakers: [
+    {
+      role: 'Keynote',
+      name: 'Jeff Hammond',
+      affiliation: 'NVIDIA, Finland',
+      url: 'https://jeffhammond.github.io/',
+      title: 'Agentic Development of Communication Software',
+    },
+  ] as Speaker[],
 
   /** Set to true to show the accepted papers. */
   papersOnline: false,

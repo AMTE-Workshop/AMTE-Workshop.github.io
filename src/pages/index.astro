@@ -120,7 +120,7 @@ const { cfp, isc } = event;
               <p class="ui text-[0.95rem] text-ink-2">{s.role}</p>
               <h3>{s.title}</h3>
               <p class="mt-1"><span class="ui font-semibold">{s.url ? <a class="link" href={s.url}>{s.name}</a> : s.name}</span><br /><span class="text-ink-2">{s.affiliation}</span></p>
-              <p class="prose mt-3">{tidy(s.abstract)}</p>
+              {s.abstract && <p class="prose mt-3">{tidy(s.abstract)}</p>}
             </div>
           </article>
         ))}
