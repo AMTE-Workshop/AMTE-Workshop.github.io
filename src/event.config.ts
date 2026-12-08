@@ -96,7 +96,7 @@ export const event = {
       ],
     },
     {
-      title: 'Beyond MPI',
+      title: 'Higher-level programming approaches',
       items: [
         'PGAS and global-view models',
         'High-level languages and frameworks',
