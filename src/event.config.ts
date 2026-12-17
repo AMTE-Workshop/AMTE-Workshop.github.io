@@ -199,6 +199,7 @@ export const event = {
     { name: 'Vicenç Beltran Querol', affiliation: 'Barcelona Supercomputing Center, Spain' },
     { name: 'Johannes Blaschke', affiliation: 'EIT Oxford, UK' },
     { name: 'Qinglei Cao', affiliation: 'Saint Louis University, USA' },
+    { name: 'Gregor Daiß', affiliation: 'Los Alamos National Laboratory, USA' },
     { name: 'Patrick Finnerty', affiliation: 'Kobe University, Japan' },
     { name: 'Hartmut Kaiser', affiliation: 'Louisiana State University, USA' },
     { name: 'Sumathi Lakshmiranganatha', affiliation: 'Los Alamos National Laboratory, USA' },
